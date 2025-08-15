@@ -3,35 +3,17 @@ import { useState } from "react";
 import { CgClose } from "react-icons/cg";
 import { Link } from "react-router-dom";
 import { cn } from "../lib/utils";
+import { nav } from "../lib/imports";
 import { motion, AnimatePresence } from "framer-motion";
-
-const nav = [
-  {
-    name: "Home",
-    to: "/",
-  },
-  {
-    name: "About",
-    to: "/about",
-  },
-  {
-    name: "Services",
-    to: "/services",
-  },
-  {
-    name: "Contact",
-    to: "/contact",
-  },
-];
 
 const Nav = () => {
   const [isNavOpen, setisNavOpen] = useState(false);
   return (
-    <nav className=" w-full mt-3 md:mt-5 md:mb-7 z-50">
+    <nav className=" w-full mt-3 md:mt-5 md:mb-7 z-50 container">
       {/* Desktop */}
-      <div className="hidden md:flex justify-between items-center py-6 px-8 glass max-w-[74rem] m-auto">
+      <div className="hidden md:flex justify-around items-center py-6 px-8 glass max-w-[74rem] m-auto">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-wide">
+          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-wide">
             Glossy Touch
           </h1>
         </div>
@@ -52,7 +34,7 @@ const Nav = () => {
       {/* Mobile */}
       <button
         className={cn(
-          "md:hidden fixed top-10 right-10 text-white bg-secondary/70 p-3 rounded-lg",
+          "md:hidden fixed top-10 right-10 text-white bg-secondary/70 p-3 rounded-lg z-50",
           isNavOpen ? "hidden" : "block"
         )}
         onClick={() => setisNavOpen((prev) => !prev)}
@@ -62,7 +44,7 @@ const Nav = () => {
       <AnimatePresence>
         {isNavOpen && (
           <motion.div
-            className="md:hidden fixed inset-0 flex justify-center items-center "
+            className="md:hidden fixed inset-0 flex justify-center items-center z-50"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -50 }}
